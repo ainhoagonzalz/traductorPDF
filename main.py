@@ -20,7 +20,23 @@ def main():
         return
         
     pdf_filename = os.path.splitext(os.path.basename(pdf_path))[0]
-    output_dir = os.path.join("/Users/ainhoaperezgonzalez/Downloads/librosTraducidos", pdf_filename)
+    
+    from pathlib import Path
+    home = Path.home()
+    opciones_descargas = [
+        home / "Descargas",
+        home / "Downloads",
+        home / "Desktop"
+    ]
+    
+    descargas_dir = home
+    for ruta in opciones_descargas:
+        if ruta.exists() and ruta.is_dir():
+            descargas_dir = ruta
+            break
+            
+    # 2. Crear la ruta final combinando Descargas + Nombre del PDF
+    output_dir = os.path.join(descargas_dir, pdf_filename)
     os.makedirs(output_dir, exist_ok=True)
     
     print("=== INICIANDO PROCESAMIENTO DE PDF ===")
