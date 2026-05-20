@@ -1,0 +1,4 @@
+PyMuPDF
+WeasyPrint
+markdown
+requests
